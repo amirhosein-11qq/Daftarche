@@ -1,10 +1,12 @@
-var CACHE = "daftarche-v1";
+var CACHE = "daftarche-v2";
 
 var ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./icon.svg"
+  "./icon.svg",
+  "./favicon.png",
+  "./apple-touch-icon.png"
 ];
 
 self.addEventListener("install", function (event) {
