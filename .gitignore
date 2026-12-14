@@ -1,0 +1,8 @@
+# اندروید: خروجی بیلد و آیکون‌های ساخته‌شده
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/app/src/main/assets/www/
+
+.DS_Store

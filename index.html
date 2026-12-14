@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>دفترچه</title>
+  <meta name="description" content="دفترچهٔ یادداشت آفلاین — بدون اینترنت هم کار می‌کند." />
+  <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#14151a" media="(prefers-color-scheme: dark)" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --bg: #f6f5f2;
+      --surface: #ffffff;
+      --text: #1c1d22;
+      --muted: #6b6f7a;
+      --border: #e3e1dc;
+      --accent: #2f7a63;
+      --danger: #b4453c;
+      --radius: 16px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14151a;
+        --surface: #1d1f26;
+        --text: #eceef2;
+        --muted: #9aa0ad;
+        --border: #2c2f38;
+        --accent: #6cc3a4;
+        --danger: #ef8078;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Vazirmatn, Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    header.wrap { padding-top: calc(22px + env(safe-area-inset-top)); }
+
+    .top__row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: -0.01em;
+    }
+
+    .top__sub {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .pill {
+      flex: none;
+      font-size: 0.72rem;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: var(--surface);
+    }
+
+    .pill--ok {
+      color: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+    }
+
+    .pill--off {
+      color: var(--danger);
+      border-color: color-mix(in srgb, var(--danger) 40%, transparent);
+    }
+
+    main.wrap { padding-top: 6px; padding-bottom: 8px; }
+
+    .composer {
+      margin-top: 18px;
+      padding: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    .composer__label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    textarea,
+    input[type="search"] {
+      width: 100%;
+      font: inherit;
+      color: inherit;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      resize: vertical;
+    }
+
+    textarea { min-height: 84px; }
+
+    textarea:focus,
+    input[type="search"]:focus {
+      outline: 2px solid color-mix(in srgb, var(--accent) 45%, transparent);
+      outline-offset: 1px;
+    }
+
+    .composer__actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .btn {
+      font: inherit;
+      font-size: 0.9rem;
+      border-radius: 999px;
+      padding: 9px 18px;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn--primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .btn--primary { color: #10221c; }
+    }
+
+    .btn--ghost {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--muted);
+    }
+
+    .search { margin-top: 14px; }
+
+    .list {
+      list-style: none;
+      margin: 16px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .note {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .note__body { flex: 1; min-width: 0; }
+
+    .note__text {
+      margin: 0;
+      font-size: 0.95rem;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .note__time {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .note__del {
+      flex: none;
+      padding: 4px;
+      width: 34px;
+      height: 34px;
+      font: inherit;
+      font-size: 1.2rem;
+      line-height: 1;
+      color: var(--muted);
+      background: transparent;
+      border: 0;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .note__del:hover {
+      color: var(--danger);
+      background: color-mix(in srgb, var(--danger) 12%, transparent);
+    }
+
+    .empty {
+      margin: 22px 0 0;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    footer.wrap {
+      padding-top: 4px;
+      padding-bottom: calc(26px + env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <div class="top__row">
+      <h1>دفترچه</h1>
+      <span id="net" class="pill">آفلاین</span>
+    </div>
+    <p class="top__sub">هر چه می‌نویسی همان‌جا روی گوشی می‌ماند؛ اینترنت لازم نیست.</p>
+  </header>
+
+  <main class="wrap">
+    <form id="form" class="composer">
+      <label class="composer__label" for="text">یادداشت تازه</label>
+      <textarea id="text" rows="3" placeholder="مثلاً: شیر و نان بخر، ساعت ۷"></textarea>
+      <div class="composer__actions">
+        <span id="count" class="muted">۰ یادداشت</span>
+        <button type="submit" class="btn btn--primary">افزودن</button>
+      </div>
+    </form>
+
+    <div class="search">
+      <input id="query" type="search" placeholder="جستجو در یادداشت‌ها" autocomplete="off" />
+    </div>
+
+    <ul id="list" class="list"></ul>
+    <p id="empty" class="empty"></p>
+  </main>
+
+  <footer class="wrap">
+    <button id="clear" class="btn btn--ghost" type="button" hidden>پاک کردن همه</button>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var KEY = "daftarche.notes.v1";
+
+      var form = document.getElementById("form");
+      var textEl = document.getElementById("text");
+      var listEl = document.getElementById("list");
+      var emptyEl = document.getElementById("empty");
+      var countEl = document.getElementById("count");
+      var queryEl = document.getElementById("query");
+      var netEl = document.getElementById("net");
+      var clearBtn = document.getElementById("clear");
+
+      var faNum = new Intl.NumberFormat("fa-IR");
+      var faDate = new Intl.DateTimeFormat("fa-IR", { dateStyle: "medium", timeStyle: "short" });
+
+      var notes = load();
+
+      function load() {
+        try {
+          var raw = localStorage.getItem(KEY);
+          var parsed = raw ? JSON.parse(raw) : [];
+          if (!Array.isArray(parsed)) return [];
+          return parsed.filter(function (n) {
+            return n && typeof n.text === "string" && n.text.trim() !== "";
+          });
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function save() {
+        try {
+          localStorage.setItem(KEY, JSON.stringify(notes));
+        } catch (err) {
+          /* حافظه پر یا حالت ناشناس: یادداشت‌ها فقط تا بستن برنامه می‌مانند. */
+        }
+      }
+
+      function normalize(value) {
+        return value
+          .replace(/\u064A/g, "\u06CC") /* ي → ی */
+          .replace(/\u0643/g, "\u06A9") /* ك → ک */
+          .replace(/\u200C/g, " ")
+          .replace(/\s+/g, " ")
+          .toLowerCase()
+          .trim();
+      }
+
+      function render() {
+        var query = normalize(queryEl.value || "");
+        var shown = query
+          ? notes.filter(function (n) { return normalize(n.text).indexOf(query) !== -1; })
+          : notes;
+
+        listEl.textContent = "";
+
+        shown.forEach(function (note) {
+          var li = document.createElement("li");
+          li.className = "note";
+
+          var body = document.createElement("div");
+          body.className = "note__body";
+
+          var p = document.createElement("p");
+          p.className = "note__text";
+          p.textContent = note.text;
+
+          var time = document.createElement("time");
+          time.className = "note__time";
+          time.dateTime = new Date(note.createdAt).toISOString();
+          time.textContent = faDate.format(note.createdAt);
+
+          body.appendChild(p);
+          body.appendChild(time);
+
+          var del = document.createElement("button");
+          del.type = "button";
+          del.className = "note__del";
+          del.dataset.id = note.id;
+          del.setAttribute("aria-label", "حذف یادداشت");
+          del.textContent = "\u00D7";
+
+          li.appendChild(body);
+          li.appendChild(del);
+          listEl.appendChild(li);
+        });
+
+        emptyEl.hidden = shown.length > 0;
+        emptyEl.textContent = notes.length === 0
+          ? "هنوز یادداشتی نیست؛ اولین یادداشت را بنویس."
+          : "چیزی با این جستجو پیدا نشد.";
+
+        countEl.textContent = faNum.format(notes.length) + " یادداشت";
+        clearBtn.hidden = notes.length === 0;
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var text = textEl.value.trim();
+        if (!text) {
+          textEl.focus();
+          return;
+        }
+        notes.unshift({
+          id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+          text: text,
+          createdAt: Date.now()
+        });
+        textEl.value = "";
+        save();
+        render();
+        textEl.focus();
+      });
+
+      listEl.addEventListener("click", function (event) {
+        var button = event.target.closest(".note__del");
+        if (!button) return;
+        var id = button.dataset.id;
+        notes = notes.filter(function (n) { return n.id !== id; });
+        save();
+        render();
+      });
+
+      queryEl.addEventListener("input", render);
+
+      clearBtn.addEventListener("click", function () {
+        if (!window.confirm("همهٔ یادداشت‌ها پاک شوند؟")) return;
+        notes = [];
+        save();
+        render();
+      });
+
+      function updateNet() {
+        var online = navigator.onLine;
+        netEl.textContent = online ? "آنلاین" : "آفلاین";
+        netEl.classList.toggle("pill--ok", online);
+        netEl.classList.toggle("pill--off", !online);
+      }
+
+      window.addEventListener("online", updateNet);
+      window.addEventListener("offline", updateNet);
+
+      updateNet();
+      render();
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("sw.js").catch(function () {
+            /* بدون سرور محلی (file://) هم برنامه آفلاین کار می‌کند. */
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

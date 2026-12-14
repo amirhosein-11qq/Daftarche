@@ -1,0 +1,21 @@
+{
+  "name": "دفترچه — یادداشت آفلاین",
+  "short_name": "دفترچه",
+  "description": "دفترچهٔ یادداشت سادهٔ فارسی که بدون اینترنت کار می‌کند و یادداشت‌ها را روی گوشی نگه می‌دارد.",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f5f2",
+  "theme_color": "#f6f5f2",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
