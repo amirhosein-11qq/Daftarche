@@ -28,6 +28,11 @@ jobs:
           mkdir -p android/app/src/main/assets/www
           cp index.html manifest.webmanifest sw.js icon.svg android/app/src/main/assets/www/
 
+      - name: Add the launcher icon
+        run: |
+          mkdir -p android/app/src/main/res/drawable
+          cp favicon.png android/app/src/main/res/drawable/ic_launcher.png
+
       - name: Build debug APK
         run: gradle -p android assembleDebug --no-daemon
 

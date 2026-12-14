@@ -4,5 +4,6 @@ android/build/
 android/app/build/
 android/local.properties
 android/app/src/main/assets/www/
+android/app/src/main/res/drawable/ic_launcher.png
 
 .DS_Store
